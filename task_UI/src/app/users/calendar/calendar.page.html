@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title>calendar</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <app-back-button></app-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="calendar-card-container">
+  <ion-card class="calendar-card">
+    <ion-card-header>
+      <ion-card-title>Select a Date</ion-card-title>
+      <ion-text color="medium">
+        <h6>Time: {{ currentTime }}</h6>
+      </ion-text>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-datetime presentation="date" display-format="MM/DD/YYYY" class="custom-datetime"></ion-datetime>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

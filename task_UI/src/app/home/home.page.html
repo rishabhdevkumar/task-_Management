@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="secondary">
+    <ion-title style="display: flex; align-items: center; gap: 10px; font-size: 1.3em; color: #222;">
+      <!-- <img src="assets/images/task.png" alt="Logo" style="width: 32px; height: 32px; object-fit: contain;"> -->
+      <b>Task Management</b>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="dark">
+  <ion-grid
+    style="background-image: url('../../assets/images/Presenting.webp'); background-size: cover; background-position: center; 
+    height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;text-align: center;">
+    <h1 style="font-size: 1.8em; color: white; margin-bottom: 30px;">
+      Welcome to Task Management
+    </h1>
+    <div>
+      <ion-button color="light" routerLink="/user-login">
+        <ion-icon name="log-in-outline"></ion-icon>
+        login
+      </ion-button>
+      <ion-button color="light" routerLink="/admin-login">Admin</ion-button>
+      <ion-button color="light" routerLink="/signup">Sign-Up</ion-button>
+    </div>
+  </ion-grid>
+</ion-content>

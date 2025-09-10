@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="medium">
+    <ion-title>User-task</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <app-back-button></app-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card color="dark">
+    <ion-card-header color="tertiary">
+      <ion-card-title>Created Task Details</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <table *ngIf="tasksWithUsers && tasksWithUsers.length > 0; else noTasks">
+        <thead>
+          <tr>
+            <th>Sl.No</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Task Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>TimesTamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of tasksWithUsers; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ item.user_name }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.task_name || 'No task added' }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.task_catagory }}</td>
+            <td>{{ item.start_date }}</td>
+            <td>{{ item.end_date }}</td>
+            <td>{{ item.created_at }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noTasks>
+        <div style="text-align: center; padding: 20px; font-weight: bold;">
+          No task added.
+        </div>
+      </ng-template>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

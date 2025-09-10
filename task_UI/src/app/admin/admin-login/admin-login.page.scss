@@ -1,0 +1,13 @@
+
+ion-toolbar{
+    --color: #000;
+    --background: #fff;
+}
+
+ion-content {
+  --background: none;
+  background-image: url('../../../assets/images/Image_1.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}

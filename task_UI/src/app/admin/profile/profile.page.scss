@@ -1,0 +1,17 @@
+ion-content {
+  --background: none;
+  background-image: url('../../../assets/images/user_add.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  ion-card {
+    ion-card-header {
+      color: #fff;
+    }
+  }
+  img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+  }
+}

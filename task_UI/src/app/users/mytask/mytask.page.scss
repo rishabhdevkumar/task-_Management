@@ -1,0 +1,36 @@
+
+ion-content {
+  --background: none;
+  background-image: url('../../../assets/images/user_add.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+ion-item{
+    --color: #000;
+    --background: #fff;
+    --inner-border-width: 0px; 
+  }
+  ion-searchbar{
+  --color: #000;
+  --background: #fff;
+}
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.task-table th,
+.task-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+.task-table th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+  color: #333;
+}
+.task-table tr:nth-child(even) {
+  background-color: #fafafa;
+}

@@ -1,0 +1,44 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title><b>Admin Login</b></ion-title>
+    <ion-button color="light" slot="end" class="ion-margin-end" routerLink="/home">logout
+      <ion-icon name="log-out-outline" slot="end"></ion-icon>
+    </ion-button>
+    <ion-buttons slot="start">
+      <app-back-button></app-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="4" offsetXl="4">
+        <ion-card style="background: #ffffff7c; box-shadow: 0px 5px 10px rgba(49, 61, 66, 0.582);  margin-top: 20%;"
+          class="ion-margin-top">
+          <ion-card-header style="background: #9ec8db6b; color: #000;">
+            <ion-title style="font-size: 1.8em; font-weight: bold; text-align: center;">Admin Login</ion-title>
+          </ion-card-header>
+          <ion-card-content class="ion-margin-top">
+            <ion-label color="light">Email</ion-label>
+            <ion-input fill="outline" placeholder="Enter Your Email" style="color: #413e3e;" [(ngModel)]="email">
+              <ion-icon name="mail-sharp" slot="start"></ion-icon>
+            </ion-input>
+            <ion-label color="light">Password</ion-label>
+            <ion-input fill="outline" placeholder="Enter Your Password" [type]="passwordVisible ? 'text' : 'password'"
+              style="color: #413e3e;" [(ngModel)]="password">
+              <ion-icon name="lock-closed-sharp" slot="start" class="ion-margin-end"></ion-icon>
+              <ion-icon slot="end" class="ion-padding" [name]="passwordVisible ? 'eye' : 'eye-off'"
+                (click)="PasswordVisibility()"></ion-icon>
+            </ion-input>
+          </ion-card-content>
+          <ion-footer style="background: #9ec8db6b; padding: 5px;" class="ion-margin-top">
+            <ion-button color="medium" expand="block" (click)="login()">login
+              <ion-icon name="send-sharp" slot="end"></ion-icon>
+            </ion-button>
+          </ion-footer>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

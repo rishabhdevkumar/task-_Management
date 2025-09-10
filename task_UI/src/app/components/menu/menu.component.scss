@@ -1,0 +1,28 @@
+   ion-list {
+    background: #ffffffa6; 
+  }
+  ion-item {
+    --background: #ffffffa6; 
+    --color: #000; 
+     gap: 0px;
+    &:hover{
+      --background: #ffffffa6;
+      --color: #000;
+    }
+    ion-icon {
+      color: #000; 
+      margin-right: 10px;
+    }
+  }
+  ion-content{
+    --background: #fff;
+  }
+ 
+ .active-menu {
+    --background: #b9b9b9a6; 
+    --color: #4d464691; 
+    --ion-color-base: #e7d9d988; 
+    }
+    ion-icon {
+        color: #8f8989; 
+    }

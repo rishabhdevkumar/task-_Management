@@ -1,0 +1,7 @@
+{
+  "name": "task_UI",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

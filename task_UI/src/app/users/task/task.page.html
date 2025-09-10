@@ -1,0 +1,122 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title>Add Task</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <app-back-button></app-back-button>
+    </ion-buttons>
+    <ion-button slot="end" color="light" class="ion-margin-end" (click)="open_modal()">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Catagory
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-row>
+    <ion-col size="12" sizeMd="8" offsetMd="2">
+      <ion-grid>
+        <ion-card style="background: #ffffff7e;" class="ion-margin-top">
+          <ion-card-header style="background: #f1f1f1c4;">
+            <ion-title><img src="../../../assets/images/add-task.png" class="ion-margin-end">Create New Task
+              <ion-label class="centered-label">
+                <h2 style="font-weight: bold; color: #000; margin-left: 50px;">Customer Id: {{ User.id }}</h2>
+              </ion-label>
+            </ion-title>
+          </ion-card-header>
+          <ion-card-content class="ion-margin-top">
+            <ion-row>
+              <ion-col size="12" sizeMd="12">
+                <ion-label>Task Title</ion-label>
+                <ion-input fill="outline" placeholder="Enter Full Task Name" [(ngModel)]="T.name">
+                  <img src="../../../assets/images/register.png" slot="start">
+                </ion-input>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" sizeMd="12">
+                <ion-label>Description</ion-label>
+                <ion-textarea style="height: 100px;" fill="outline" placeholder="Enter Task Description"
+                  [(ngModel)]="T.description">
+                  <img src="../../../assets/images/information.png" slot="start">
+                </ion-textarea>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" sizeMd="6">
+                <ion-label>Task Priority</ion-label>
+                <ion-select fill="outline" placeholder="Select task Priority">
+                  <img src="../../../assets/images/upload.png" slot="start">
+                  <ion-select-option>High</ion-select-option>
+                  <ion-select-option>Medium</ion-select-option>
+                  <ion-select-option>Low</ion-select-option>
+                </ion-select>
+              </ion-col>
+              <ion-col size="12" sizeMd="6">
+                <ion-label>Task Catagory</ion-label>
+                <ion-select fill="outline" placeholder="Select task Catagories" [(ngModel)]="T.task_catagory">
+                  <img src="../../../assets/images/upload.png" slot="start">
+                  <ion-select-option *ngFor="let tc of task_catagory">{{tc.name}}</ion-select-option>
+                </ion-select>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" sizeMd="6">
+                <ion-label>Start Date</ion-label>
+                <ion-input fill="outline" type="date" [(ngModel)]="T.start_date">
+                  <img src="../../../assets/images/start.png" slot="start">
+                </ion-input>
+              </ion-col>
+              <ion-col size="12" sizeMd="6">
+                <ion-label>End Date</ion-label>
+                <ion-input fill="outline" type="date" [(ngModel)]="T.end_date">
+                  <img src="../../../assets/images/end.png" slot="start">
+                </ion-input>
+              </ion-col>
+            </ion-row>
+          </ion-card-content>
+          <ion-row>
+            <ion-col size="12" sizeMd="6" class="ion-margin-start">
+              <ion-button color="light" (click)="task_add()">Add task</ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-card>
+      </ion-grid>
+    </ion-col>
+  </ion-row>
+
+  <ion-modal [isOpen]="is_open_modal" (didDismiss)="close_modal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Add New Task Catagory</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="close_modal()">
+              <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content color="light">
+        <ion-row class="ion-margin-top">
+          <ion-col size="12" sizeMd="5" offsetMd="0.5">
+            <ion-label>New catagory Name</ion-label>
+            <ion-input fill="outline" placeholder="Enter New catagory name" class="ion-margin-top"
+              [(ngModel)]="tcat.name"></ion-input>
+          </ion-col>
+          <ion-col size="12" sizeMd="5" offsetMd="0.5">
+            <ion-label>New catagory Short Name</ion-label>
+            <ion-input fill="outline" placeholder="Enter catagory short name" class="ion-margin-top"
+              [(ngModel)]="tcat.short_name"></ion-input>
+          </ion-col>
+        </ion-row>
+      </ion-content>
+      <ion-footer>
+        <ion-toolbar>
+          <ion-button color="light" fill="outline" class="ion-margin-start">Cancel</ion-button>
+          <ion-button color="light" fill="outline" (click)="add_task_catagory()">Add</ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
+</ion-content>

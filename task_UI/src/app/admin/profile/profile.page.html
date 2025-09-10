@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="medium">
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-row>
+    <ion-col size="12" sizeMd="8">
+      <ion-grid>
+        <ion-card>
+          <ion-card-header>
+            <ion-title>Our Profile</ion-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-row>
+              <ion-col size="12">
+                <ion-item>
+                  <ion-icon name="person-circle-outline" color="dark" class="ion-margin-end"></ion-icon>
+                  <ion-label>
+                    <img src="../../../assets/images/user_add.jpg" alt="">
+                  </ion-label>
+                  <ion-button fill="outline" color="dark">change</ion-button>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12">
+                <ion-item>
+                  <ion-icon name="person-outline" color="dark" class="ion-margin-end"></ion-icon>
+                  <ion-label>
+                    <p>Name</p>
+                    <h3 *ngIf="!is_name_edit">{{admin_self.name}}</h3>
+                    <input *ngIf="is_name_edit" placeholder="Enter New Name" [(ngModel)]="new_name">
+                  </ion-label>
+                  <ion-buttons>
+                    <ion-button fill="outline" color="dark" *ngIf="!is_name_edit"
+                      (click)="admin_newname_edit()">change</ion-button>
+                    <ion-button fill="outline" color="success" *ngIf="is_name_edit"
+                      (click)="name_edit()">update</ion-button>
+                    <ion-button fill="outline" color="danger" *ngIf="is_name_edit"
+                      (click)="is_name_edit=false">close</ion-button>
+                  </ion-buttons>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12">
+                <ion-item>
+                  <ion-icon name="mail-outline" color="dark" class="ion-margin-end"></ion-icon>
+                  <ion-label>
+                    <p>Email</p>
+                    <h3 *ngIf="!is_email_edit">{{admin_self.email}}</h3>
+                    <input *ngIf="is_email_edit" placeholder="Enter New Email" [(ngModel)]="new_email">
+                  </ion-label>
+                  <ion-buttons>
+                    <ion-button fill="outline" color="dark" *ngIf="!is_email_edit"
+                      (click)="admin_newemail_edit()">change</ion-button>
+                    <ion-button fill="outline" color="success" *ngIf="is_email_edit"
+                      (click)="email_edit()">update</ion-button>
+                    <ion-button fill="outline" color="danger" *ngIf="is_email_edit"
+                      (click)="is_email_edit=false">close</ion-button>
+                  </ion-buttons>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12">
+                <ion-item>
+                  <ion-icon name="lock-closed-outline" color="dark" class="ion-margin-end"></ion-icon>
+                  <ion-label>
+                    <p>Password</p>
+                    <input placeholder="Enter New Password" *ngIf="is_password_edit" [(ngModel)]="new_password"><br>
+                    <input class="ion-margin-top" placeholder="Enter Confirm Password" *ngIf="is_password_edit"
+                      [(ngModel)]="conf_password">
+                  </ion-label>
+                  <ion-buttons>
+                    <ion-button fill="outline" color="dark" *ngIf="!is_password_edit"
+                      (click)="password_edit()">change</ion-button>
+                    <ion-button fill="outline" color="success" *ngIf="is_password_edit"
+                      (click)="change_password()">update</ion-button>
+                    <ion-button fill="outline" color="danger" *ngIf="is_password_edit"
+                      (click)="is_password_edit=false">close</ion-button>
+                  </ion-buttons>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12">
+                <ion-item>
+                  <ion-icon name="call-outline" color="dark" class="ion-margin-end"></ion-icon>
+                  <ion-label>
+                    <p>Phone</p>
+                    <h3 *ngIf="!is_phone_edit">{{admin_self.phone}}</h3>
+                    <input placeholder="Enter New phone Number" *ngIf="is_phone_edit" [(ngModel)]="new_phone">
+                  </ion-label>
+                  <ion-buttons>
+                    <ion-button fill="outline" color="dark" *ngIf="!is_phone_edit"
+                      (click)="admin_phone_edit()">change</ion-button>
+                    <ion-button fill="outline" color="success" *ngIf="is_phone_edit">update</ion-button>
+                    <ion-button fill="outline" color="danger" *ngIf="is_phone_edit"
+                      (click)="is_phone_edit=false">close</ion-button>
+                  </ion-buttons>
+                </ion-item>
+              </ion-col>
+              <ion-col size="12">
+                <ion-item>
+                  <ion-icon name="checkmark-circle-outline" color="success" class="ion-margin-end"></ion-icon>
+                  <ion-label>
+                    <p>Status</p>
+                    <h3 style="color: #2ccf42;">{{admin_self.is_active ? "Active":"Inactive"}}</h3>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-card-content>
+        </ion-card>
+      </ion-grid>
+    </ion-col>
+  </ion-row>
+</ion-content>

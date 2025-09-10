@@ -1,0 +1,94 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title>Sign Up</ion-title>
+    <ion-buttons slot="start">
+      <app-back-button></app-back-button>
+    </ion-buttons>
+    <ion-button slot="end" color="light" class="ion-margin-end" (click)="logout()">
+      <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-row class="ion-justify-content-center">
+    <ion-col size="12" sizeMd="8" sizeLg="6">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title class="ion-text-center" color="warning" style="font-size: 2em; font-weight: bold;">Create
+            Account</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="12" sizeMd="6">
+                <ion-item>
+                  <ion-icon name="person-outline" slot="start" size="small"></ion-icon>
+                  <ion-input [(ngModel)]="u.name" name="name" placeholder="Enter full name"
+                    (ionInput)="validateInputs('name')" (ionBlur)="validateInputs('name')"></ion-input>
+                </ion-item>
+                <ion-text color="danger" *ngIf="validationErrors['name']">
+                  <p>{{ validationErrors['name'] }}</p>
+                </ion-text>
+              </ion-col>
+              <ion-col size="12" sizeMd="6">
+                <ion-item>
+                  <ion-icon name="mail-outline" slot="start" size="small"></ion-icon>
+                  <ion-input type="email" [(ngModel)]="u.email" name="email" placeholder="Enter email"
+                    (ionInput)="validateInputs('email')" (ionBlur)="validateInputs('email')">
+                  </ion-input>
+                  <ion-button *ngIf="!otpSent" color="secondary" fill="outline" (click)="sendOtp()">Send</ion-button>
+                </ion-item>
+                <ion-item *ngIf="otpSent">
+                  <ion-icon name="keypad-outline" slot="start" color="primary"></ion-icon>
+                  <ion-input type="text" maxlength="4" [(ngModel)]="otp" placeholder="Enter OTP"></ion-input>
+                  <ion-icon name="close-circle" slot="end" color="danger" (click)="cancelOtp()"
+                    style="cursor: pointer;"></ion-icon>
+                </ion-item>
+                <ion-text color="danger" *ngIf="validationErrors['email']">
+                  <p>{{ validationErrors['email'] }}</p>
+                </ion-text>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="12" sizeMd="6">
+                <ion-item>
+                  <ion-icon name="lock-closed-outline" slot="start" size="small"></ion-icon>
+                  <ion-input type="password" [(ngModel)]="u.password" name="password" placeholder="Enter password"
+                    (ionInput)="validateInputs('password')" (ionBlur)="validateInputs('password')"></ion-input>
+                </ion-item>
+                <ion-text color="danger" *ngIf="validationErrors['password']">
+                  <p>{{ validationErrors['password'] }}</p>
+                </ion-text>
+              </ion-col>
+              <ion-col size="12" sizeMd="6">
+                <ion-item>
+                  <ion-icon name="lock-closed-outline" slot="start" size="small"></ion-icon>
+                  <ion-input type="password" name="conf_password" [(ngModel)]="conf_password"
+                    placeholder="Enter Confirm Password" (ionInput)="validateInputs('conf_password')"
+                    (ionBlur)="validateInputs('conf_password')">
+                  </ion-input>
+                </ion-item>
+                <ion-text color="danger" *ngIf="validationErrors['conf_password']">
+                  <p>{{ validationErrors['conf_password'] }}</p>
+                </ion-text>
+              </ion-col>
+            </ion-row>
+            <ion-row class="ion-justify-content-center ion-padding-top">
+              <ion-col size="12" sizeMd="12">
+                <ion-button expand="block" color="light" (click)="validateInputs()"
+                  (click)="signup()">Submit</ion-button>
+                <ion-label color="light" class="ion-padding-start">
+                  Already have an Account?
+                  <ion-button fill="clear" size="small" style="vertical-align: middle;" routerLink="/user-login">
+                    login
+                  </ion-button>
+                </ion-label>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-content>

@@ -1,0 +1,25 @@
+ion-content {
+  --background: #ffffffe0;
+  ion-item{
+    --inner-border-width: 0px;
+  }
+}
+
+ion-card {
+  --background: #ffffff !important;
+    margin-top: 50px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);
+    ion-item{
+      --background: #ffff;
+      border: 1px solid black;
+      border-radius: 5px;
+      ion-icon{
+        size: small;
+        color: #000;
+      }
+      ion-input{
+        color: #000;
+      }
+    }
+}
+

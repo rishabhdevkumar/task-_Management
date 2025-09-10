@@ -1,0 +1,44 @@
+<ion-item color="medium">
+  <ion-icon name="person-circle-outline" class="ion-margin-end"></ion-icon>
+  <ion-label>
+    <h6>{{Admin.name}}</h6>
+  </ion-label>
+  <ion-buttons>
+    <ion-button id="setting">
+      <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+    </ion-button>
+    <ion-popover trigger="setting">
+      <ng-template>
+        <ion-content>
+          <ion-item>
+            <ion-icon name="mail-outline" class="ion-margin-end"></ion-icon>
+            <ion-label>
+              <h4>Email</h4>
+              <p>{{Admin.email}}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item routerLink="/profile">
+            <ion-icon name="person-circle-outline" class="ion-margin-end"></ion-icon>
+            <ion-label>Profile Setting</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="moon-outline" class="ion-margin-end"></ion-icon>
+            <ion-label>Theme Mode</ion-label>
+            <ion-select slot="end">
+              <ion-select-option>Light Mode</ion-select-option>
+              <ion-select-option>Dark Mode</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="language-outline" class="ion-margin-end"></ion-icon>
+            <ion-label>Change Language</ion-label>
+          </ion-item>
+          <ion-item (click)="logout()">
+            <ion-icon name="log-out-outline" class="ion-margin-end"></ion-icon>
+            <ion-label>Logout</ion-label>
+          </ion-item>
+        </ion-content>
+      </ng-template>
+    </ion-popover>
+  </ion-buttons>
+</ion-item>

@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Select Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close(false)">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content color="dark"><br>
+  <ion-input fill="outline" type="file" (change)="fileChangeEvent($event)"></ion-input>
+  <image-cropper [imageChangedEvent]="imageChangedEvent" [maintainAspectRatio]="true" [aspectRatio]="6/3" format="png"
+    (imageCropped)="imageCropped($event)"></image-cropper>
+</ion-content>
+<ion-footer>
+  <ion-toolbar color="light">
+    <ion-button color="dark" slot="end" fill="outline" class="ion-margin-end" (click)="close(true)">proceed</ion-button>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,107 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <app-back-button></app-back-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+    <ion-button slot="end" color="light" class="ion-margin-end" (click)="logout()">
+      <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-grid>
+    <ion-card style="background: #ffff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+      <ion-card-header class="ion-padding" style="background: #e3e8ff79;">
+        <ion-title class="ion-text-center" style="color: #1a1919cc;"><b>Welcome To Dashboard</b></ion-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-row>
+          <ion-col size="12" sizeMd="4" class="ion-padding">
+            <h2 style="color: #000;"><b>Name : {{user.name}}</b></h2>
+            <p><span style="color: #000;"><b>Email : </b></span>{{user.email}}</p>
+          </ion-col>
+          <ion-col size="12" sizeMd="4">
+            <img src="../../../assets/images/man.jpg" alt="no profile" height="135px" width="100%">
+          </ion-col>
+          <ion-col size="12" sizeMd="4">
+            <img src="../../../assets/images/woman.jpg" alt="no profile" height="135px" width="100%">
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+    <ion-card style="background: #ffff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+      <ion-card-header class="ion-text-center" style="background: #e3e8ff79;">
+        <ion-title style="color: #1a1919cc;"><b>Our Activities</b></ion-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-row>
+          <ion-col size="12" sizeMd="3">
+            <ion-card color="dark" style="border: 1px solid #666666; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+              <ion-card-header>
+                <ion-card-title>All Tasks</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <h3>0</h3>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="12" sizeMd="3">
+            <ion-card color="dark" style="border: 1px solid #666666; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+              <ion-card-header>
+                <ion-card-title>All Projects</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <h3>0</h3>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="12" sizeMd="3">
+            <ion-card color="dark" style="border: 1px solid #666666; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+              <ion-card-header>
+                <ion-card-title>Recent Activity</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                actions and updates.
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="12" sizeMd="3">
+            <ion-card color="dark" style="border: 1px solid #666666; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+              <ion-card-header>
+                <ion-card-title>Timeline</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                Task timeline.
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+    <ion-card style="background: #ffff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+      <ion-card-header class="ion-text-center" style="background: #e3e8ff79;">
+        <ion-title style="color: #1a1919cc;"><b>Currently Added Task</b></ion-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-row>
+          <ion-col size="12" sizeMd="3">
+            <ion-card
+              style="background: #f4f4f4; border: 1px solid #666666; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.644);">
+              <ion-item style="--background: #f4f4f4; --inner-border-width: 0px">
+                <ion-icon name="person-circle" class="ion-margin-end" color="light"></ion-icon>
+                <ion-label>
+                  <p style="color: #000; font-size: 1.2em; font-weight: bold;">task name</p>
+                  <h3 style="color: #888585; font-weight: bold;">task catagory</h3>
+                </ion-label>
+              </ion-item>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </ion-grid>
+</ion-content>

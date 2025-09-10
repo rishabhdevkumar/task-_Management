@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title>My Task</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <app-back-button></app-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" sizeMd="12">
+        <ion-card *ngIf="step === 'step1'" style="background: #fff; box-shadow: 0 3px 10px rgba(65, 109, 175, 0.74);">
+          <ion-card-header style="background: #a2d1f888;">
+            <ion-title style="color: #000; font-weight: bold;">All Task ({{ User.Name }})</ion-title>
+            <ion-searchbar placeholder="Search task"></ion-searchbar>
+          </ion-card-header>
+          <ion-card-content>
+            <table class="task-table" style="margin-top: 15px; width: 100%;">
+              <thead>
+                <tr>
+                  <th>Sl.no</th>
+                  <th>Task Category</th>
+                  <th>Task Name</th>
+                  <th>Task Description</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Edit / Delete</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let t of TASK; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ t.task_catagory }}</td>
+                  <td>{{ t.name }}</td>
+                  <td>{{ t.description }}</td>
+                  <td>{{ t.start_date }}</td>
+                  <td>{{ t.end_date }}</td>
+                  <td>
+                    <ion-button size="small" fill="outline">Edit</ion-button>
+                    <ion-button size="small" color="danger" fill="outline">Delete</ion-button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

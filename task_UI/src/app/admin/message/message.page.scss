@@ -1,0 +1,14 @@
+ion-content {
+  --background: none;
+  background-image: url('../../../assets/images/user_add.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  ion-item{
+    --background: #3b4c77de;
+    p{
+        color: #ffffffb4;
+    }
+  }
+}
+

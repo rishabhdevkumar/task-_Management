@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="medium">
+    <ion-title>Add User</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <app-back-button></app-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-card color="dark">
+      <ion-card-header style="background: #9e9e9e5e;">
+        <ion-title><img src="../../../assets/images/account.png" class="ion-margin-end">Add New User</ion-title>
+      </ion-card-header>
+      <ion-card-content class="ion-margin-top">
+        <ion-row>
+          <ion-col size="12" sizeMd="4">
+            <ion-label>Name</ion-label>
+            <ion-input fill="outline" placeholder="Enter Name" [(ngModel)]="u.name" (ionInput)="validateInputs('name')"
+              (ionBlur)="validateInputs('name')">
+              <ion-icon name="person-sharp" slot="start"></ion-icon>
+            </ion-input>
+            <ion-text color="danger" *ngIf="validationErrors['name']">
+              <p>{{ validationErrors['name'] }}</p>
+            </ion-text>
+          </ion-col>
+          <ion-col size="12" sizeMd="4">
+            <ion-label>Email</ion-label>
+            <ion-input fill="outline" placeholder="Enter Email" [(ngModel)]="u.email"
+              (ionInput)="validateInputs('email')" (ionBlur)="validateInputs('email')">
+              <ion-icon name="mail-sharp" slot="start"></ion-icon>
+            </ion-input>
+            <ion-text color="danger" *ngIf="validationErrors.email">
+              {{ validationErrors.email }}
+            </ion-text>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="12" sizeMd="4">
+            <ion-label>Upload Profile</ion-label>
+            <ion-input fill="outline" type="file">
+              <ion-icon name="person-circle-sharp" slot="start"></ion-icon>
+            </ion-input>
+          </ion-col>
+          <ion-col size="12" sizeMd="4">
+            <ion-label>Password</ion-label>
+            <ion-input fill="outline" placeholder="Enter current address" [(ngModel)]="u.password"
+              (ionInput)="validateInputs('password')" (ionBlur)="validateInputs('password')">
+              <ion-icon name="lock-closed-sharp" slot="start"></ion-icon>
+            </ion-input>
+            <ion-text color="danger" *ngIf="validationErrors['password']">
+              <p>{{ validationErrors['password'] }}</p>
+            </ion-text>
+          </ion-col>
+          <ion-col size="12" sizeMd="4">
+            <ion-label>Confirm Password</ion-label>
+            <ion-input fill="outline" [(ngModel)]="conf_password" (ionInput)="validateInputs('conf_password')"
+              (ionBlur)="validateInputs('conf_password')" type="password" placeholder="Confirm Password"></ion-input>
+            <ion-text color="danger" *ngIf="validationErrors.conf_password">
+              {{ validationErrors.conf_password }}
+            </ion-text>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+      <ion-row>
+        <ion-col size="12" sizeMd="3" class="ion-margin-start">
+          <ion-button color="light">Cancel</ion-button>
+          <ion-button color="light" (click)="validateInputs()" (click)="user_add()">Submit</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-card>
+  </ion-grid>
+</ion-content>

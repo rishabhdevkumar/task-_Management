@@ -1,0 +1,105 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="medium">
+    <ion-title>Language</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+      <app-back-button></app-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-card color="dark">
+      <ion-card-header style="background: #ceddf357;">
+        <ion-title style="text-align: center;">LANGUAGE DETAILS</ion-title>
+        <ion-buttons>
+          <ion-button slot="start" color="primary" fill="outline" (click)="language_open()">language<ion-icon
+              name="add"></ion-icon></ion-button>
+          <ion-button slot="end" color="primary" fill="outline">Change</ion-button>
+        </ion-buttons>
+      </ion-card-header>
+      <ion-card-content>
+        <table>
+          <thead>
+            <tr>
+              <th>Sl.No</th>
+              <th>Code</th>
+              <th>Name</th>
+              <th>Native</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let lang of LANGUAGE; let i = index">
+              <td>{{ i+1 }}</td>
+              <td>{{ lang.code }}</td>
+              <td>{{ lang.name }}</td>
+              <td>{{ lang.native }}</td>
+              <td>{{ lang.is_active ? "active":"inactive" }}</td>
+              <td>
+                <ion-button fill="outline" color="tertiary">
+                  <ion-icon name="create"></ion-icon>
+                </ion-button>
+                <ion-button fill="outline" color="danger">
+                  <ion-icon name="trash"></ion-icon>
+                </ion-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </ion-card-content>
+    </ion-card>
+  </ion-grid>
+
+  <ion-modal [isOpen]="is_langauge_add" (didDismiss)="language_close()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Add New Language</ion-title>
+          <ion-buttons slot="end" (click)="language_close()">
+            <ion-button>
+              <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content color="dark">
+        <ion-row class="ion-margin-top">
+          <ion-col size="12" size="4">
+            <ion-item>
+              <ion-label position="floating" class="ion-margin-start">Language Code</ion-label>
+              <ion-input placeholder="Enter language code" [(ngModel)]="l.code">
+                <ion-icon name="language-outline" slot="end"></ion-icon>
+              </ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size="4">
+            <ion-item>
+              <ion-label position="floating">Language Name</ion-label>
+              <ion-input placeholder="Enter language Name" [(ngModel)]="l.name">
+                <ion-icon name="language-outline" slot="end"></ion-icon>
+              </ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size="4">
+            <ion-item>
+              <ion-label position="floating">Language Native</ion-label>
+              <ion-input placeholder="Enter language Native" [(ngModel)]="l.native">
+                <ion-icon name="language-outline" slot="end"></ion-icon>
+              </ion-input>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-content>
+      <ion-footer>
+        <ion-toolbar>
+          <ion-button fill="outline" class="ion-margin-start">Cancel</ion-button>
+          <ion-button fill="outline" (click)="lang_add()">Add</ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>
